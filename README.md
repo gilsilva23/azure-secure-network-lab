@@ -122,7 +122,7 @@ Deploying (optional, billable): copy `infra/terraform.tfvars.example` to
 object ID, supply `TF_VAR_vpn_shared_key` from a secret store if enabling
 the VPN, then `terraform plan` and review the cost before `apply`.
 
-## Author
+## About
 
-Gil Silva, Cloud Security Engineer, Cybersecurity Consultant and Author.
+Gil Silva, Cloud Security Engineer, Cybersecurity Consultant.
 Network Engineering certification (Montgomery College).
