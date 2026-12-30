@@ -1,0 +1,17 @@
+# Optional remote-state backend example.
+#
+# To use it: create the storage account/container out of band (never in the
+# same state it stores), copy this block into a backend.tf file, fill in your
+# own values, then run `terraform init`. State files contain sensitive values
+# in plain text, so the storage account must have public network access
+# disabled, shared-key access disabled where possible, and RBAC-only access.
+#
+# terraform {
+#   backend "azurerm" {
+#     resource_group_name  = "rg-tfstate"
+#     storage_account_name = "sttfstateexample001"
+#     container_name       = "tfstate"
+#     key                  = "azure-secure-network-lab.tfstate"
+#     use_azuread_auth     = true
+#   }
+# }

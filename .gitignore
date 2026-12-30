@@ -1,0 +1,24 @@
+# Terraform state and local working files: state contains sensitive values
+# in plain text and must never be committed.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Variable files may contain environment-specific values; only the
+# committed example is allowed.
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# Python
+__pycache__/
+*.pyc

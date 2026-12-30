@@ -1,0 +1,34 @@
+# Copy to terraform.tfvars (git-ignored) and adjust before any deployment.
+# Nothing here is a secret. The VPN shared key must come from the environment
+# (TF_VAR_vpn_shared_key) or a secret store, never from a committed file.
+
+location            = "eastus2"
+resource_group_name = "rg-azure-secure-network-lab"
+environment         = "lab"
+
+# Hybrid link: billable, off by default. 203.0.113.10 is a TEST-NET-3
+# documentation address (RFC 5737), not a real gateway.
+enable_vpn_gateway        = false
+onprem_gateway_public_ip  = "203.0.113.10"
+onprem_address_space      = ["192.168.0.0/16"]
+onprem_bgp_asn            = 65001
+
+# NSG flow logs + Traffic Analytics: needs an existing Network Watcher and a
+# flow-log storage account, so it is off by default.
+enable_flow_logs                    = false
+network_watcher_name                = "NetworkWatcher_eastus2"
+network_watcher_resource_group_name = "NetworkWatcherRG"
+flow_log_storage_account_id         = ""
+
+# Large fixed-cost controls, off by default. See docs/ddos-waf-decisions.md.
+enable_ddos_protection = false
+enable_waf_policy      = false
+
+# Globally unique names: change these before deploying.
+key_vault_name      = "kv-secure-net-lab-001"
+storage_account_name = "stsecurenetlab001"
+sql_server_name     = "sql-secure-net-lab-001"
+
+# Replace with the object ID of your Entra admin group before deploying.
+sql_aad_admin_login     = "sql-admins"
+sql_aad_admin_object_id = "00000000-0000-0000-0000-000000000000"
